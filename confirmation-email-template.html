@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Confirmed - {{diningHallName}}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #00a86b;
+        }
+        .header h1 {
+            color: #2d3748;
+            margin: 0;
+            font-size: 28px;
+        }
+        .header .subtitle {
+            color: #666;
+            margin: 10px 0 0 0;
+            font-size: 16px;
+        }
+        .success-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .content {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .content h2 {
+            color: #00a86b;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .content p {
+            color: #4a5568;
+            font-size: 16px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .info-box {
+            background: linear-gradient(135deg, rgba(0, 168, 107, 0.1) 0%, rgba(0, 103, 71, 0.1) 100%);
+            border: 2px solid rgba(0, 168, 107, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+        .info-icon {
+            font-size: 1.3rem;
+            margin-right: 12px;
+            color: #00a86b;
+            width: 25px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        .unsubscribe {
+            margin-top: 20px;
+        }
+        .unsubscribe a {
+            color: #00a86b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .unsubscribe a:hover {
+            text-decoration: underline;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00a86b 0%, #00d084 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 168, 107, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{diningHallIcon}} {{diningHallName}}</h1>
+            <p class="subtitle">Email Subscription Confirmed</p>
+        </div>
+        
+        <div class="success-icon">✅</div>
+        
+        <div class="content">
+            <h2>Welcome to Daily Menu Updates!</h2>
+            <p>Thank you for subscribing to daily menu updates for <strong>{{diningHallName}}</strong>!</p>
+            <p>You'll now receive the daily menu delivered to your email every morning at 6:30 AM.</p>
+        </div>
+        
+        <div class="info-box">
+            <div class="info-item">
+                <span class="info-icon">📧</span>
+                <span><strong>Email:</strong> {{userEmail}}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🏢</span>
+                <span><strong>Dining Hall:</strong> {{diningHallName}}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">⏰</span>
+                <span><strong>Delivery Time:</strong> 6:30 AM Daily</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">📱</span>
+                <span><strong>Format:</strong> Mobile-friendly HTML emails</span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <p>Your first menu email will arrive tomorrow morning. In the meantime, you can visit our website to explore today's menu and rate your favorite dishes!</p>
+            <a href="http://localhost:3000" class="cta-button">Visit Menu Website</a>
+        </div>
+        
+        <div class="footer">
+            <p>Thank you for using Binghamton University Dining Services!</p>
+            <div class="unsubscribe">
+                <p>Don't want to receive these emails anymore? <a href="{{unsubscribeUrl}}">Unsubscribe here</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

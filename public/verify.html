@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification - Binghamton Dining</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🍽️ Email Verification</h1>
+            <p class="subtitle">Binghamton University C4 Dining Hall</p>
+        </header>
+
+        <div id="verificationContainer" class="menu-container">
+            <div class="menu-content">
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Verifying your email...</p>
+                </div>
+
+                <div id="success" class="success" style="display: none;">
+                    <div class="success-icon">✅</div>
+                    <h3>Email Verified Successfully!</h3>
+                    <p>Your email has been verified. You can now log in to your account and start rating and commenting on dining hall food.</p>
+                    <a href="/" class="auth-btn">Go to Menu</a>
+                </div>
+
+                <div id="error" class="error" style="display: none;">
+                    <div class="error-icon">❌</div>
+                    <h3>Verification Failed</h3>
+                    <p id="errorMessage">There was an error verifying your email address.</p>
+                    <a href="/" class="auth-btn">Go to Menu</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const status = urlParams.get('status');
+            const message = urlParams.get('message');
+            
+            const loadingEl = document.getElementById('loading');
+            const successEl = document.getElementById('success');
+            const errorEl = document.getElementById('error');
+            const errorMessageEl = document.getElementById('errorMessage');
+            
+            loadingEl.style.display = 'none';
+            
+            if (status === 'success') {
+                successEl.style.display = 'block';
+                if (message) {
+                    successEl.querySelector('p').textContent = decodeURIComponent(message);
+                }
+            } else if (status === 'error') {
+                errorEl.style.display = 'block';
+                if (message) {
+                    errorMessageEl.textContent = decodeURIComponent(message);
+                }
+            } else {
+                errorEl.style.display = 'block';
+                errorMessageEl.textContent = 'No verification status provided.';
+            }
+        });
+    </script>
+
+    <style>
+        .success {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .success h3 {
+            font-size: 1.5rem;
+            color: #48bb78;
+            margin-bottom: 10px;
+        }
+
+        .success p {
+            color: #718096;
+            margin-bottom: 20px;
+        }
+
+        .auth-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</body>
+</html>

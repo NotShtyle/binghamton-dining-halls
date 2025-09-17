@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binghamton C4 Dining Hall Menu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Login Bar -->
+    <div id="topAuthSection" class="top-auth-section">
+        <div class="top-auth-container">
+            <div id="topLoginForm" class="top-auth-form">
+                <input type="text" id="topLoginUsername" placeholder="Username" required>
+                <input type="password" id="topLoginPassword" placeholder="Password" required>
+                <button id="topLoginBtn" class="top-auth-btn">Login</button>
+                <a href="#" id="topShowRegister">Register</a>
+            </div>
+            
+            <div id="topRegisterForm" class="top-auth-form" style="display: none;">
+                <input type="text" id="topRegisterUsername" placeholder="Username" required>
+                <input type="email" id="topRegisterEmail" placeholder="Email" required>
+                <input type="password" id="topRegisterPassword" placeholder="Password" required>
+                <button id="topRegisterBtn" class="top-auth-btn">Register</button>
+                <a href="#" id="topShowLogin">Login</a>
+            </div>
+            
+            <div id="topUserInfo" class="top-user-info" style="display: none;">
+                <span>Welcome, <strong id="topUserDisplayName"></strong>!</span>
+                <button id="topLogoutBtn" class="top-logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🍽️ Loading Menu...</h1>
+                <p class="subtitle">Binghamton University - Daily Menu Items</p>
+            </div>
+            
+            <div class="header-actions">
+                <button id="refreshBtn" class="refresh-btn">
+                    <span class="refresh-icon">🔄</span>
+                    Refresh Menu
+                </button>
+            </div>
+            
+            <button id="backToDiningHalls" class="back-btn">← Back to Dining Halls</button>
+        </header>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Loading today's menu...</p>
+        </div>
+
+        <div id="error" class="error" style="display: none;">
+            <div class="error-icon">⚠️</div>
+            <h3>Unable to load menu</h3>
+            <p id="errorMessage">There was an error fetching the menu. Please try again.</p>
+            <button id="retryBtn" class="retry-btn">Try Again</button>
+        </div>
+
+        <div id="menuContainer" class="menu-container" style="display: none;">
+            <div class="last-updated">
+                Last updated: <span id="lastUpdated"></span>
+            </div>
+            
+            <div id="menuContent" class="menu-content">
+                <!-- Menu items will be populated here -->
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Data sourced from <a href="https://binghamton.sodexomyway.com/en-us/locations/c4-dining-hall" target="_blank">Binghamton University Dining Services</a></p>
+            <p class="disclaimer">Menu items are updated daily. Please check the official website for the most current information.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

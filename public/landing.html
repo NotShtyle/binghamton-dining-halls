@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binghamton University Dining Halls</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Login Bar -->
+    <div id="topAuthSection" class="top-auth-section">
+        <div class="top-auth-container">
+            <div id="topLoginForm" class="top-auth-form">
+                <input type="text" id="topLoginUsername" placeholder="Username" required>
+                <input type="password" id="topLoginPassword" placeholder="Password" required>
+                <button id="topLoginBtn" class="top-auth-btn">Login</button>
+                <a href="#" id="topShowRegister">Register</a>
+            </div>
+            
+            <div id="topRegisterForm" class="top-auth-form" style="display: none;">
+                <input type="text" id="topRegisterUsername" placeholder="Username" required>
+                <input type="email" id="topRegisterEmail" placeholder="Email" required>
+                <input type="password" id="topRegisterPassword" placeholder="Password" required>
+                <button id="topRegisterBtn" class="top-auth-btn">Register</button>
+                <a href="#" id="topShowLogin">Login</a>
+            </div>
+            
+            <div id="topUserInfo" class="top-user-info" style="display: none;">
+                <span>Welcome, <strong id="topUserDisplayName"></strong>!</span>
+                <button id="topLogoutBtn" class="top-logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🍽️ Binghamton University Dining Halls</h1>
+                <p class="subtitle">Choose your dining hall to view today's menu</p>
+            </div>
+        </header>
+
+        <div class="dining-halls-grid">
+            <div class="dining-hall-card" onclick="selectDiningHall('c4')">
+                <div class="dining-hall-icon">🏢</div>
+                <h3>C4 Dining Hall</h3>
+                <p>Located in College-in-the-Woods</p>
+                <div class="dining-hall-status">
+                    <span class="status-indicator open">●</span>
+                    <span>Open</span>
+                </div>
+            </div>
+
+            <div class="dining-hall-card" onclick="selectDiningHall('appalachian')">
+                <div class="dining-hall-icon">🏔️</div>
+                <h3>Appalachian Dining Hall</h3>
+                <p>Best view on campus in Mountainview</p>
+                <div class="dining-hall-status">
+                    <span class="status-indicator open">●</span>
+                    <span>Open</span>
+                </div>
+            </div>
+
+            <div class="dining-hall-card" onclick="selectDiningHall('hinman')">
+                <div class="dining-hall-icon">🏠</div>
+                <h3>Hinman Dining Hall</h3>
+                <p>Near on-campus apartment communities</p>
+                <div class="dining-hall-status">
+                    <span class="status-indicator open">●</span>
+                    <span>Open</span>
+                </div>
+            </div>
+
+            <div class="dining-hall-card" onclick="selectDiningHall('ciw')">
+                <div class="dining-hall-icon">🌲</div>
+                <h3>CIW Dining Hall</h3>
+                <p>College-in-the-Woods dining</p>
+                <div class="dining-hall-status">
+                    <span class="status-indicator open">●</span>
+                    <span>Open</span>
+                </div>
+            </div>
+
+            <div class="dining-hall-card" onclick="selectDiningHall('kosher')">
+                <div class="dining-hall-icon">✡️</div>
+                <h3>Kosher Korner</h3>
+                <p>Kosher dining options</p>
+                <div class="dining-hall-status">
+                    <span class="status-indicator open">●</span>
+                    <span>Open</span>
+                </div>
+            </div>
+            
+            <!-- Email Subscription Button -->
+            <div class="dining-hall-card subscription-card" onclick="scrollToSubscription()">
+                <div class="dining-hall-icon">📧</div>
+                <h3>Email Updates</h3>
+                <p>Get daily menu emails</p>
+                <div class="dining-hall-status">
+                    <span class="status-indicator subscription">📬</span>
+                    <span>Subscribe</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h4>Rate & Review</h4>
+                    <p>Rate food items and leave comments</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h4>Real-time Updates</h4>
+                    <p>Menu updates throughout the day</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h4>Community Reviews</h4>
+                    <p>See what other students think</p>
+                </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h4>Mobile Friendly</h4>
+                <p>Works great on all devices</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Subscription Section -->
+    <div id="subscriptionSection" class="subscription-section">
+        <div class="container">
+            <div class="subscription-header">
+                <div class="header-icon">📧</div>
+                <h2>Daily Menu Updates</h2>
+                <p>Never miss your favorite meals! Get the daily menu delivered to your email every morning at 6:30 AM.</p>
+            </div>
+            
+            <!-- Login Required Message -->
+            <div id="loginRequiredMessage" class="login-required-message">
+                <div class="login-required-content">
+                    <div class="login-icon">🔐</div>
+                    <h3>Login Required</h3>
+                    <p>Please log in to subscribe to daily menu updates. We'll use your registered email address.</p>
+                    <button id="scrollToLoginBtn" class="scroll-to-login-btn">
+                        <span class="btn-icon">🔑</span>
+                        Go to Login
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Subscription Form (Hidden until logged in) -->
+            <div id="subscriptionFormContainer" class="subscription-form-container" style="display: none;">
+                <div class="user-info">
+                    <div class="user-email-display">
+                        <span class="email-label">Subscribing with:</span>
+                        <span id="userEmailDisplay" class="user-email"></span>
+                    </div>
+                </div>
+                
+                <div class="subscription-form">
+                    <div class="form-group">
+                        <label for="subscriptionDiningHall">Choose your dining hall:</label>
+                        <div class="custom-dropdown" id="customDropdown">
+                            <div class="dropdown-selected" id="dropdownSelected">
+                                <span class="selected-text">Select a dining hall</span>
+                                <span class="dropdown-arrow">▼</span>
+                            </div>
+                            <div class="dropdown-options" id="dropdownOptions">
+                                <div class="dropdown-option" data-value="c4">
+                                    <span class="option-icon">🏢</span>
+                                    <span class="option-text">C4 Dining Hall</span>
+                                </div>
+                                <div class="dropdown-option" data-value="appalachian">
+                                    <span class="option-icon">🏔️</span>
+                                    <span class="option-text">Appalachian Dining Hall</span>
+                                </div>
+                                <div class="dropdown-option" data-value="hinman">
+                                    <span class="option-icon">🏠</span>
+                                    <span class="option-text">Hinman Dining Hall</span>
+                                </div>
+                                <div class="dropdown-option" data-value="ciw">
+                                    <span class="option-icon">🌲</span>
+                                    <span class="option-text">CIW Dining Hall</span>
+                                </div>
+                                <div class="dropdown-option" data-value="kosher">
+                                    <span class="option-icon">✡️</span>
+                                    <span class="option-text">Kosher Korner</span>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="subscriptionDiningHall" required>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="subscribeBtn" class="subscribe-btn">
+                            Subscribe to Daily Updates
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="subscription-info">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">⏰</div>
+                            <div class="info-content">
+                                <h4>Daily Delivery</h4>
+                                <p>Fresh menu every morning at 6:30 AM</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📱</div>
+                            <div class="info-content">
+                                <h4>Mobile Friendly</h4>
+                                <p>Beautiful emails that work on all devices</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🚫</div>
+                            <div class="info-content">
+                                <h4>Easy Unsubscribe</h4>
+                                <p>One-click unsubscribe anytime</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">✅</div>
+                            <div class="info-content">
+                                <h4>Instant Confirmation</h4>
+                                <p>Get a confirmation email right away</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="subscriptionMessage" class="subscription-message" style="display: none;"></div>
+        </div>
+    </div>
+    </div>
+
+    <!-- In-website Popup -->
+    <div id="popupOverlay" class="popup-overlay">
+        <div id="popupContent" class="popup-content">
+            <div class="popup-header">
+                <h3 id="popupTitle">Notification</h3>
+                <button id="popupClose" class="popup-close">&times;</button>
+            </div>
+            <div class="popup-body">
+                <p id="popupMessage">Message content</p>
+            </div>
+            <div class="popup-footer">
+                <button id="popupOk" class="popup-btn popup-btn-primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function selectDiningHall(hall) {
+            // Store the selected dining hall in localStorage
+            localStorage.setItem('selectedDiningHall', hall);
+            // Redirect to the main menu page
+            window.location.href = '/';
+        }
+
+        function scrollToSubscription() {
+            document.getElementById('subscriptionSection').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Add hover effects
+        document.querySelectorAll('.dining-hall-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Header fade on scroll
+        let lastScrollTop = 0;
+        const header = document.querySelector('.top-auth-section');
+        
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scrolling down
+                header.style.opacity = '0';
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                // Scrolling up
+                header.style.opacity = '1';
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body>
+</html>
